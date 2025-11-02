@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('project_divisions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('project_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('work_division_id')->nullable()->constrained()->nullOnDelete();
+            $table->string('name'); // snapshot dari work_divisions.name
+            $table->unsignedInteger('order')->default(0);
             $table->timestamps();
+
+            $table->unique(['project_id', 'name']);
+            $table->index(['project_id', 'order']);
         });
     }
 

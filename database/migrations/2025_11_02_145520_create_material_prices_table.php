@@ -11,8 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('tool_prices', function (Blueprint $table) {
+        Schema::create('material_prices', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('material_id')->constrained()->cascadeOnDelete();
+            $table->decimal('price', 15, 2);
+            $table->date('effective_date')->index();
             $table->timestamps();
         });
     }
@@ -22,6 +25,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('tool_prices');
+        Schema::dropIfExists('material_prices');
     }
 };

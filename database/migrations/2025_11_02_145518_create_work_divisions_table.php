@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('work_divisions', function (Blueprint $table) {
             $table->id();
+            $table->string('code', 50)->unique(); // optional: STR, ARS, MEP
+            $table->string('name');               // "Pekerjaan Persiapan"
+            $table->text('description')->nullable();
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
+            $table->softDeletes();
+
+            $table->index('is_active');
         });
     }
 

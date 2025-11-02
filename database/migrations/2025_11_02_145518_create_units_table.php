@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('units', function (Blueprint $table) {
             $table->id();
+            $table->string('name'); // "meter persegi"
+            $table->string('code', 20)->unique(); // "m2", "m3", "OH"
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }

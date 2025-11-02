@@ -13,7 +13,13 @@ return new class extends Migration
     {
         Schema::create('tools', function (Blueprint $table) {
             $table->id();
+            $table->string('code', 100)->unique(); // "TL-EXCAVATOR"
+            $table->string('name');
+            $table->foreignId('unit_id')->constrained()->cascadeOnUpdate(); // biasanya "jam"
+            $table->decimal('base_price', 15, 2)->default(0);
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
