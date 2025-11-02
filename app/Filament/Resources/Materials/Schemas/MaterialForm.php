@@ -21,9 +21,12 @@ class MaterialForm
                     ->options(['material' => 'Material', 'labor' => 'Labor', 'consumable' => 'Consumable'])
                     ->default('material')
                     ->required(),
-                TextInput::make('unit_id')
-                    ->required()
-                    ->numeric(),
+                Select::make('unit_id')
+                    ->label('Unit')
+                    ->relationship(name: 'unit', titleAttribute: 'code')
+                    ->searchable()
+                    ->preload()
+                    ->required(),
                 TextInput::make('base_price')
                     ->required()
                     ->numeric()
