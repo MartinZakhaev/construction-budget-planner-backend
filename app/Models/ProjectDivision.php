@@ -6,5 +6,20 @@ use Illuminate\Database\Eloquent\Model;
 
 class ProjectDivision extends Model
 {
-    //
+    protected $fillable = [
+        'project_id',
+        'work_division_id',
+        'name',
+        'order',
+    ];
+
+    public function project()
+    {
+        return $this->belongsTo(Project::class);
+    }
+
+    public function tasks()
+    {
+        return $this->hasMany(ProjectTask::class);
+    }
 }
