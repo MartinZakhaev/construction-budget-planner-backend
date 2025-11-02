@@ -18,9 +18,10 @@ class ProjectsTable
     {
         return $table
             ->columns([
-                TextColumn::make('user_id')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('owner.name')
+                    ->label('Owner')
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('code')
                     ->searchable(),
                 TextColumn::make('name')

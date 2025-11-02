@@ -15,12 +15,10 @@ class ProjectTaskToolsTable
     {
         return $table
             ->columns([
-                TextColumn::make('project_task_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('tool_id')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('task.name')
+                    ->label('Task')
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('tool_name')
                     ->searchable(),
                 TextColumn::make('tool_code')

@@ -26,6 +26,11 @@ class ProjectTask extends Model
         return $this->belongsTo(ProjectDivision::class, 'project_division_id');
     }
 
+    public function workItem()
+    {
+        return $this->belongsTo(WorkItem::class, 'work_item_id');
+    }
+
     public function materials()
     {
         return $this->hasMany(ProjectTaskMaterial::class);

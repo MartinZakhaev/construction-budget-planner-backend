@@ -23,9 +23,10 @@ class ToolsTable
                     ->searchable(),
                 TextColumn::make('name')
                     ->searchable(),
-                TextColumn::make('unit_id')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('unit.code')
+                    ->label('Unit')
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('base_price')
                     ->numeric()
                     ->sortable(),

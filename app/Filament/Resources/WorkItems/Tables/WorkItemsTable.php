@@ -19,9 +19,10 @@ class WorkItemsTable
     {
         return $table
             ->columns([
-                TextColumn::make('work_division_id')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('division.name')
+                    ->label('Work Division')
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('code')
                     ->searchable(),
                 TextColumn::make('name')

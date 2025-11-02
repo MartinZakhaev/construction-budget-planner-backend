@@ -18,20 +18,27 @@ class ProjectTasksTable
     {
         return $table
             ->columns([
-                TextColumn::make('project_division_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('work_item_id')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('division.project.code')
+                    ->label('Project')
+                    ->sortable()
+                    ->searchable(),
+                TextColumn::make('division.name')
+                    ->label('Project Division')
+                    ->sortable()
+                    ->searchable(),
+                TextColumn::make('workItem.name')
+                    ->label('Work Item')
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('name')
                     ->searchable(),
                 TextColumn::make('quantity')
                     ->numeric()
                     ->sortable(),
-                TextColumn::make('unit_id')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('unit.code')
+                    ->label('Unit')
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('unit_price')
                     ->numeric()
                     ->sortable(),

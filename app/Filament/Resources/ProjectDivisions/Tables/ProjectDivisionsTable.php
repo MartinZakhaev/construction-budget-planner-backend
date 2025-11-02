@@ -15,12 +15,14 @@ class ProjectDivisionsTable
     {
         return $table
             ->columns([
-                TextColumn::make('project_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('work_division_id')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('project.code')
+                    ->label('Project')
+                    ->sortable()
+                    ->searchable(),
+                TextColumn::make('workDivision.name')
+                    ->label('Work Division')
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('name')
                     ->searchable(),
                 TextColumn::make('order')

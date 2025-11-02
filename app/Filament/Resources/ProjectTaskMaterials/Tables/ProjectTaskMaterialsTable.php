@@ -15,12 +15,10 @@ class ProjectTaskMaterialsTable
     {
         return $table
             ->columns([
-                TextColumn::make('project_task_id')
-                    ->numeric()
-                    ->sortable(),
-                TextColumn::make('material_id')
-                    ->numeric()
-                    ->sortable(),
+                TextColumn::make('task.name')
+                    ->label('Task')
+                    ->sortable()
+                    ->searchable(),
                 TextColumn::make('material_name')
                     ->searchable(),
                 TextColumn::make('material_code')
