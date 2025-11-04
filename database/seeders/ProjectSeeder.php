@@ -23,7 +23,7 @@ class ProjectSeeder extends Seeder
     public function run(): void
     {
         // 1) user dummy
-        $user = User::first() ?? User::factory()->create([
+        $user = User::first() ?? User::create([
             'name' => 'Demo Admin',
             'email' => 'admin@example.com',
             'password' => bcrypt('password'),
