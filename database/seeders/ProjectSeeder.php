@@ -89,7 +89,7 @@ class ProjectSeeder extends Seeder
                 $totalTask = 0;
 
                 foreach ($materialCandidates as $mat) {
-                    $qty = fake()->randomFloat(2, 0.5, 5);
+                    $qty = mt_rand(50, 500) / 100; // Random float between 0.5 and 5
                     $rowTotal = $qty * $mat->base_price;
 
                     ProjectTaskMaterial::updateOrCreate(
